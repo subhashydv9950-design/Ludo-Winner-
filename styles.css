@@ -104,3 +104,91 @@
 .profile-page-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;border-top:1px solid #34405a;padding-top:16px;margin-top:8px}.profile-page-stats div{text-align:center}.profile-page-stats b{display:block;font:700 24px Outfit}.profile-page-stats small{font-size:8px;letter-spacing:.8px;color:#8d9ab1}
 @media(max-width:800px){.lobby-hero{grid-template-columns:1fr;gap:35px;padding:45px 2%}.hero-board-art{max-width:360px;margin:auto}.lobby-cards{grid-template-columns:1fr}.lobby-card{min-height:0}.lobby-card p{min-height:0}.content-page{margin:35px auto}}
 @media(max-width:600px){.lobby-hero h1,.content-page h1{font-size:40px}.lobby-actions{align-items:stretch;flex-direction:column}.lobby-actions a{text-align:center}.rule-grid{grid-template-columns:1fr}.lobby-footer{font-size:7px;letter-spacing:.4px}.page-nav{gap:0;margin:0 4px}.page-nav a{font-size:7px;padding:8px 6px}}
+
+
+/* LUDO WINNER — ROYAL CLASSIC VISUAL PASS */
+:root{
+ --bg:#0d392d;--panel:#fffaf0;--panel2:#f4ead7;--line:#d9c69e;
+ --text:#24382d;--muted:#7d806f;--shadow:0 18px 45px #071e1733;
+ --red:#d9363e;--green:#168653;--yellow:#efbd35;--blue:#2874bd;
+}
+body{background:radial-gradient(ellipse at 50% -10%,#28654e 0,#124434 45%,#0a3025 100%);color:#f9f2df}
+.app-shell{max-width:1680px;padding:22px clamp(14px,2.5vw,42px) 24px}
+.topbar{height:64px;padding:0 17px;border:1px solid #d9bd8055;border-radius:18px;background:linear-gradient(110deg,#fffaf0,#f3e7ce);box-shadow:0 8px 24px #061e1733}
+.brand{color:#173e30;font-size:17px}.brand b{color:#a16b1e}.brand small{color:#7b765f}
+.brand-mark{background:linear-gradient(145deg,#e9c36a,#a87328);color:#fff9e9;border:2px solid #fff0c8;box-shadow:0 4px 12px #75501e55}
+.page-nav{display:flex;gap:5px;padding:5px;border-radius:13px;background:#e9dfc9}
+.page-nav a{color:#6d705e;padding:10px 15px;border-radius:9px;font-size:10px;font-weight:900;letter-spacing:1px;text-decoration:none}
+.page-nav a.active,.page-nav a:hover{background:#1d6347;color:#fff8e7;box-shadow:0 3px 8px #174a3633}
+.top-actions .icon-button,.icon-button{background:#f5ecd9;border-color:#d6c49f;color:#31523f}
+.welcome-row{padding:34px 8px 24px}
+.welcome-row h1,.lobby-hero h1,.content-page h1{font-family:Outfit,sans-serif;color:#fff7e7;letter-spacing:-1.5px}
+.welcome-row h1 span,.lobby-hero h1 span,.content-page h1 span{color:#f2cd76}
+.eyebrow{color:#f0c76e}
+.subtitle{color:#d2ddce}
+.mode-pill{border-color:#d8bd8055;background:#ffffff12;color:#f6e9c9}
+.game-layout{grid-template-columns:minmax(190px,225px) minmax(420px,1fr) minmax(190px,225px);gap:20px}
+.side-panel{background:linear-gradient(160deg,#fffdf6,#f1e7d3);border:1px solid #e3d0a8;border-radius:20px;color:#293c30;box-shadow:0 16px 38px #041b1438}
+.panel-heading{color:#31523f}.muted{color:#8a886f}
+.player-row{background:#f0e8d8;color:#273b30}.player-row.active{background:#e1eedf;border-color:#26845b;box-shadow:0 0 0 2px #26845b1c}
+.player-info small{color:#7e826f}.player-pieces{color:#365c45}
+.setup-card{border-color:#e2d4b7}.setup-card label{color:#6e765f}
+.setup-card select,.name-input{background:#fffdf7;border-color:#d9c8a5;color:#294332}
+.primary-button{background:linear-gradient(110deg,#24764f,#14583c);color:#fff9e9;box-shadow:0 7px 18px #14583c38}
+.secondary-button{background:#f4ead7;border-color:#d7c59f;color:#36513f}
+.board-column{width:100%}
+.board-topline{height:36px}.turn-label{color:#fff4d8}.round-label{color:#c4d4c3}
+.board-frame{padding:clamp(9px,1.2vw,17px);border-radius:24px;background:linear-gradient(145deg,#f6e6bd,#bd8e42 42%,#6e4a20 100%);border:2px solid #f6d98d;box-shadow:0 22px 55px #031c16a8,inset 0 2px 3px #fff8d7}
+.board{border-radius:8px;background:#fff9eb;box-shadow:inset 0 0 0 3px #b88b4b;max-width:980px;margin:auto}
+.cell{border:1px solid #d9d1bf;background:#fffdf6}
+.cell.track{background:linear-gradient(145deg,#fffef9,#eee7d8);box-shadow:inset 0 1px #fff}
+.cell.safe:after{color:#b38b43}
+.cell.red{background:#f8d6d4}.cell.green{background:#d3eadb}.cell.yellow{background:#f8edc7}.cell.blue{background:#d6e5f5}
+.base{border:2px solid #fff9e9;box-shadow:inset 0 2px #ffffff80,inset 0 -4px #0002,0 2px 5px #0002}
+.base.red{background:linear-gradient(145deg,#f05c5c,#b91f32)}.base.green{background:linear-gradient(145deg,#43b77a,#087044)}
+.base.yellow{background:linear-gradient(145deg,#ffdc6c,#c58a17)}.base.blue{background:linear-gradient(145deg,#65a9e9,#1d559c)}
+.base-inner{background:#fffaf0;border:2px solid #dfcda8;box-shadow:inset 0 2px 5px #74582a22}
+.yard-slot{border:2px solid #d9c8a5;background:radial-gradient(circle at 35% 25%,#fff,#eee5d2);box-shadow:inset 0 3px 6px #0002,0 2px 2px #fff}
+.home-center{background:#fffaf0;border:1px solid #c9b17e}
+.home-finish.red{background:#d9363e}.home-finish.green{background:#168653}.home-finish.yellow{background:#efbd35}.home-finish.blue{background:#2874bd}
+.home-label{font-size:clamp(7px,.8vw,11px);letter-spacing:1px}
+.token{border:2px solid #fff7df;box-shadow:0 3px 7px #17261f66,inset 0 2px 2px #ffffff99,inset 0 -4px #0003}
+.board-caption{color:#e7d7b2}
+.turn-card{background:#edf1e5;border:1px solid #d5dfc8;color:#294332}
+.turn-card-top small{color:#77856f}.turn-card p{color:#697865}
+.dice-button{background:linear-gradient(145deg,#fffdf6,#e8dcc2);border:1px solid #d4c095;color:#294332;box-shadow:0 8px 18px #70572b22}
+.dice-button small{color:#77816c}.dice{background:#fff;border:1px solid #e0d4bd}
+.dice i{background:transparent}.move-hint{color:#687963}
+.score-strip{border-color:#e0d4bd}.score-strip small{color:#81836e}.score-strip b{color:#28543c}
+footer{color:#b6c8b8}
+.modal{background:#fffaf0;color:#294332;border-color:#ddc99f}.modal h2{color:#234b37}.rules-list span{color:#6e7b6a}
+.toast{background:#fff7e5;color:#234b37}
+.lobby-page .app-shell{max-width:1540px}
+.lobby-hero{margin:34px 0 40px;padding:clamp(24px,4vw,58px);border:1px solid #e4c77d88;border-radius:28px;background:linear-gradient(115deg,#124d37ed,#0b382bdc),radial-gradient(circle at 80% 20%,#d8a84d55,transparent 40%);box-shadow:0 24px 55px #041d16aa;overflow:hidden}
+.lobby-hero h1{font-size:clamp(38px,5.5vw,72px);line-height:1.03;margin:0}
+.lobby-hero .subtitle{max-width:550px;font-size:15px;line-height:1.7}
+.lobby-cta{display:inline-block;text-decoration:none;padding:15px 21px}
+.lobby-secondary{display:inline-block;width:auto;text-decoration:none;padding:15px 21px}
+.hero-board-art{filter:drop-shadow(0 24px 25px #061b1680)}
+.art-board{border:9px solid #d7ad5e;outline:2px solid #f7e4b5;border-radius:14px;box-shadow:inset 0 0 0 3px #7e5425}
+.art-center{background:conic-gradient(#168653 0 25%,#efbd35 0 50%,#2874bd 0 75%,#d9363e 0);border:3px solid #fff8e5}
+.lobby-section{padding:12px 0 30px}.section-heading h2{color:#fff7e7}
+.lobby-card{background:linear-gradient(150deg,#fffdf5,#eee3ca);border:1px solid #dfc99d;color:#294332;box-shadow:0 14px 30px #041d1640}
+.lobby-card p{color:#75806b}.lobby-card b{color:#176344}.lobby-card-icon{background:#e4ecd9;color:#176344}
+.lobby-footer{border-color:#d7c28f55;color:#e4d7b7}
+.content-page{padding:45px 0;color:#fff8e9}.rule-grid article,.profile-page-card{background:linear-gradient(150deg,#fffdf5,#efe4cf);border:1px solid #ddc99f;color:#294332;box-shadow:0 14px 30px #041d1640}
+.rule-grid article p{color:#73806e}.profile-page-card label{color:#6c7b68}.profile-page-stats{border-color:#ddcfb4}.profile-page-stats small{color:#7c826e}
+@media(min-width:1100px){.board{max-width:1000px}.game-layout{grid-template-columns:210px minmax(520px,1fr) 210px;gap:24px}.board-frame{padding:16px}}
+@media(max-width:1000px){.game-layout{grid-template-columns:190px minmax(300px,1fr)}}
+@media(max-width:650px){
+ .app-shell{padding:12px 10px 16px}.topbar{height:auto;min-height:54px;padding:8px 10px;gap:7px;flex-wrap:wrap;border-radius:14px}
+ .brand{font-size:13px}.brand-mark{width:34px;height:34px}
+ .page-nav{order:3;width:100%;justify-content:space-between}.page-nav a{flex:1;text-align:center;padding:9px 5px;font-size:9px}
+ .game-layout{grid-template-columns:minmax(0,1fr);gap:11px}.board-column{grid-row:1}.board-frame{padding:7px;border-radius:15px}
+ .board{border-radius:5px}.player-panel{grid-row:2}.action-panel{grid-row:3}
+ .welcome-row{padding:26px 3px 18px}.welcome-row h1{font-size:32px}
+ .lobby-hero{margin:20px 0 26px;padding:23px 18px;border-radius:19px}.lobby-hero h1{font-size:39px}.lobby-hero .subtitle{font-size:12px}
+ .lobby-cards{grid-template-columns:1fr}.lobby-card{padding:20px}
+ .content-page{padding:28px 4px}.rule-grid{grid-template-columns:1fr}
+ footer{color:#bdcdbd}
+}
