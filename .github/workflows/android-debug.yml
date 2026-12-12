@@ -1,5 +1,18 @@
 name: Build Android Debug APK
 on:
+  push:
+    branches: [main]
+    paths:
+      - "index.html"
+      - "styles.css"
+      - "game.js"
+      - "manifest.webmanifest"
+      - "sw.js"
+      - "favicon.svg"
+      - "package.json"
+      - "capacitor.config.json"
+      - "scripts/**"
+      - ".github/workflows/android-debug.yml"
   workflow_dispatch:
 permissions:
   contents: read
