@@ -11,7 +11,7 @@ https://subhashydv9950-design.github.io/Ludo-Winner-/
 - Dice rolling, token entry and step-by-step token movement
 - Captures, safe squares, exact finish and win detection
 - Six bonus turns and three consecutive sixes rule
-- Responsive board with polished, dimensional styling
+- Separate Home, Classic Game, Rules and Player Profile pages\n- Large classic 4-colour board with traditional home bases and clear tracks\n- Responsive board with polished, dimensional styling
 - Sound effects, quick rules and installable offline PWA shell
 - Service-worker caching for repeat/offline visits
 
