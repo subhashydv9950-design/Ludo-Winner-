@@ -192,3 +192,17 @@ footer{color:#b6c8b8}
  .content-page{padding:28px 4px}.rule-grid{grid-template-columns:1fr}
  footer{color:#bdcdbd}
 }
+
+
+/* Ludo Winner 3D board layer */
+.board-frame-3d{position:relative;padding:8px;overflow:hidden;background:radial-gradient(ellipse at 50% 35%,#45516a,#1a2232 72%);touch-action:pan-y}
+#ludo3d{display:block;width:100%;aspect-ratio:1;border-radius:13px;outline:none;touch-action:pan-y}
+.board-frame-3d #board{position:absolute!important;width:1px!important;height:1px!important;opacity:0!important;pointer-events:none!important;overflow:hidden!important;left:-10000px!important;top:auto!important}
+.graphics-tag{position:absolute;right:17px;top:16px;z-index:2;padding:6px 9px;border:1px solid #ffffff30;border-radius:20px;background:#101827b8;color:#dbe6ff;font-size:8px;font-weight:900;letter-spacing:1.2px;backdrop-filter:blur(8px);pointer-events:none}
+.name-input{width:100%;border:1px solid #354057;border-radius:9px;background:#121827;color:#e8edf8;padding:10px;font:600 11px "DM Sans";outline:none}
+.profile-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin:7px 0}
+.profile-stats>span{background:#202738;border-radius:8px;padding:8px 4px;text-align:center}
+.profile-stats b,.profile-stats small{display:block}.profile-stats b{font-size:15px}.profile-stats small{font-size:7px;color:#8793aa;letter-spacing:.8px;margin-top:3px}
+.dice-button:disabled{opacity:.55;cursor:not-allowed}
+@media(max-width:900px){.game-layout{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.board-column{grid-column:1/-1;grid-row:1}.player-panel{grid-column:1}.action-panel{grid-column:2}.board-frame-3d{max-width:min(100%,650px);margin:auto}}
+@media(max-width:560px){.app-shell{padding:14px 12px}.topbar{height:auto;gap:8px;flex-wrap:wrap}.page-nav{order:3;width:100%;justify-content:space-between}.welcome-row{padding:26px 0 18px}.game-layout{gap:10px}.side-panel{padding:12px;border-radius:14px}.panel-heading{font-size:8px}.player-row{padding:7px;gap:7px}.player-info b{font-size:10px}.board-frame{padding:7px}.board-caption{font-size:7px;letter-spacing:.5px}.turn-card{padding:9px}.dice-button{min-height:110px}.graphics-tag{top:12px;right:12px}}
