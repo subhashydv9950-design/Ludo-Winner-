@@ -1,0 +1,19 @@
+{
+  "name": "Ludo Winner",
+  "short_name": "Ludo Winner",
+  "description": "Classic Ludo with local friends and computer opponents.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#10131d",
+  "theme_color": "#10131d",
+  "icons": [
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
