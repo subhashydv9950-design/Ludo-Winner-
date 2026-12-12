@@ -4,6 +4,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#10131d">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <meta name="description" content="Ludo Winner — a polished, mobile-friendly Ludo game. Play with friends or challenge the computer.">
   <title>Ludo Winner — Play Ludo</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -16,12 +20,12 @@
   <main class="app-shell">
     <header class="topbar">
       <a class="brand" href="#" aria-label="Ludo Winner home"><span class="brand-mark">LW</span><span>LUDO <b>WINNER</b><small>THE CLASSIC, REIMAGINED</small></span></a>
-      <div class="top-actions"><span class="online-indicator"><i></i> LOCAL PLAY</span><button class="icon-button" id="soundToggle" aria-label="Toggle sound" title="Sound">♫</button><button class="icon-button" id="rulesButton" aria-label="How to play" title="How to play">?</button></div>
+      <div class="top-actions"><span class="online-indicator"><i></i> OFFLINE & LOCAL</span><button class="icon-button install-button" id="installButton" aria-label="Install Ludo Winner" title="Install app" hidden>↓</button><button class="icon-button" id="soundToggle" aria-label="Toggle sound" title="Sound">♫</button><button class="icon-button" id="rulesButton" aria-label="How to play" title="How to play">?</button></div>
     </header>
 
     <section class="welcome-row">
-      <div><p class="eyebrow">ROLL • RACE • WIN</p><h1>Every roll brings<br><span>you closer to victory.</span></h1><p class="subtitle">A fresh take on the timeless board game. Gather around and make your move.</p></div>
-      <div class="mode-pill"><span>✦</span> CLASSIC MODE</div>
+      <div><p class="eyebrow">ROLL • RACE • WIN</p><h1>Every roll brings<br><span>you closer to victory.</span></h1><p class="subtitle">Play offline on one device, pass the phone between friends, or challenge the computer.</p></div>
+      <div class="mode-pill"><span>✦</span> CLASSIC + 3D FEEL</div>
     </section>
 
     <section class="game-layout">
@@ -32,7 +36,7 @@
           <label for="playersSelect">Number of players</label>
           <select id="playersSelect"><option value="2">2 Players</option><option value="3">3 Players</option><option value="4" selected>4 Players</option></select>
           <label for="opponentSelect">Game type</label>
-          <select id="opponentSelect"><option value="friends">Play with friends</option><option value="computer">Play vs computer</option></select>
+          <select id="opponentSelect"><option value="friends">Local friends (pass & play)</option><option value="computer">Play vs computer</option></select>
           <button class="primary-button" id="newGameButton">New game <span>↗</span></button>
         </div>
       </aside>
@@ -52,7 +56,7 @@
         <button class="secondary-button" id="restartButton">↻ Restart game</button>
       </aside>
     </section>
-    <footer><span>© 2026 LUDO WINNER</span><span>MADE FOR GOOD TIMES <b>♥</b></span><span>VERSION 1.0</span></footer>
+    <footer><span>© 2026 LUDO WINNER</span><span>MADE FOR GOOD TIMES <b>♥</b></span><span>VERSION 1.1</span></footer>
   </main>
 
   <dialog id="rulesDialog" class="modal">
