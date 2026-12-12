@@ -1,0 +1,8 @@
+{
+  "appId": "com.subhashydv.ludowinner",
+  "appName": "Ludo Winner",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  }
+}
