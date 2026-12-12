@@ -33,10 +33,13 @@
         <div class="panel-heading"><span>PLAYERS</span><span class="muted" id="playerCountLabel">4 PLAYERS</span></div>
         <div id="playerList" class="player-list"></div>
         <div class="setup-card" id="setupCard">
+          <label for="playerNameInput">Your player name</label>
+          <input id="playerNameInput" class="name-input" maxlength="16" placeholder="Enter your name" autocomplete="nickname" value="Player 1">
           <label for="playersSelect">Number of players</label>
           <select id="playersSelect"><option value="2">2 Players</option><option value="3">3 Players</option><option value="4" selected>4 Players</option></select>
           <label for="opponentSelect">Game type</label>
           <select id="opponentSelect"><option value="friends">Local friends (pass & play)</option><option value="computer">Play vs computer</option></select>
+          <div class="profile-stats" id="profileStats"><span><b id="gamesPlayed">0</b><small>GAMES</small></span><span><b id="gamesWon">0</b><small>WINS</small></span><span><b id="winRate">0%</b><small>WIN RATE</small></span></div>
           <button class="primary-button" id="newGameButton">New game <span>↗</span></button>
         </div>
       </aside>
@@ -56,7 +59,7 @@
         <button class="secondary-button" id="restartButton">↻ Restart game</button>
       </aside>
     </section>
-    <footer><span>© 2026 LUDO WINNER</span><span>MADE FOR GOOD TIMES <b>♥</b></span><span>VERSION 1.1</span></footer>
+    <footer><span>© 2026 LUDO WINNER</span><span>MADE FOR GOOD TIMES <b>♥</b></span><span>VERSION 1.2</span></footer>
   </main>
 
   <dialog id="rulesDialog" class="modal">
