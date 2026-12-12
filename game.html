@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#10131d">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <meta name="description" content="Ludo Winner — a polished, mobile-friendly Ludo game. Play with friends or challenge the computer.">
+  <title>Ludo Winner — Play Ludo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="game.js" defer></script>
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="Ludo Winner home"><span class="brand-mark">LW</span><span>LUDO <b>WINNER</b><small>THE CLASSIC, REIMAGINED</small></span></a>
+      <nav class="page-nav"><a href="./">HOME</a><a class="active" href="game.html">PLAY</a><a href="rules.html">RULES</a><a href="profile.html">PROFILE</a></nav><div class="top-actions"><span class="online-indicator"><i></i> CLASSIC MODE</span><button class="icon-button install-button" id="installButton" aria-label="Install Ludo Winner" title="Install app" hidden>↓</button><button class="icon-button" id="soundToggle" aria-label="Toggle sound" title="Sound">♫</button><button class="icon-button" id="rulesButton" aria-label="How to play" title="How to play">?</button></div>
+    </header>
+
+    <section class="welcome-row game-welcome">
+      <div><p class="eyebrow">ROLL • RACE • WIN</p><h1>Every roll brings<br><span>you closer to victory.</span></h1><p class="subtitle">Classic board • 2–4 players • friends pass & play or computer opponent.</p></div>
+      <div class="mode-pill"><span>✦</span> CLASSIC BOARD</div>
+    </section>
+
+    <section class="game-layout">
+      <aside class="side-panel player-panel">
+        <div class="panel-heading"><span>PLAYERS</span><span class="muted" id="playerCountLabel">4 PLAYERS</span></div>
+        <div id="playerList" class="player-list"></div>
+        <div class="setup-card" id="setupCard">
+          <label for="playerNameInput">Your player name</label>
+          <input id="playerNameInput" class="name-input" maxlength="16" placeholder="Enter your name" autocomplete="nickname" value="Player 1">
+          <label for="playersSelect">Number of players</label>
+          <select id="playersSelect"><option value="2">2 Players</option><option value="3">3 Players</option><option value="4" selected>4 Players</option></select>
+          <label for="opponentSelect">Game type</label>
+          <select id="opponentSelect"><option value="friends">Local friends (pass & play)</option><option value="computer">Play vs computer</option></select>
+          <div class="profile-stats" id="profileStats"><span><b id="gamesPlayed">0</b><small>GAMES</small></span><span><b id="gamesWon">0</b><small>WINS</small></span><span><b id="winRate">0%</b><small>WIN RATE</small></span></div>
+          <button class="primary-button" id="newGameButton">New game <span>↗</span></button>
+        </div>
+      </aside>
+
+      <section class="board-column" aria-label="Ludo game board">
+        <div class="board-topline"><span class="turn-label"><i id="turnDot"></i><b id="turnName">RED'S TURN</b></span><span class="round-label" id="roundLabel">GAME 01</span></div>
+        <div class="board-frame"><div class="board" id="board" role="group" aria-label="Ludo board"></div></div>
+        <div class="board-caption"><span>✦ SAFE SQUARES</span><span>6 TO ENTER</span><span>EXACT ROLL TO FINISH</span></div>
+      </section>
+
+      <aside class="side-panel action-panel">
+        <div class="panel-heading"><span>YOUR MOVE</span><span class="muted">DICE & STATUS</span></div>
+        <div class="turn-card" id="turnCard"><div class="turn-card-top"><span class="turn-avatar" id="turnAvatar">R</span><div><small>NOW PLAYING</small><strong id="turnCardName">Red Player</strong></div></div><p id="turnMessage">Roll the dice to begin your turn.</p></div>
+        <button class="dice-button" id="rollButton" aria-label="Roll dice"><span class="dice" id="diceFace"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><b>ROLL DICE</b><small>Tap to roll</small></button>
+        <div class="move-hint" id="moveHint">Roll a 6 to bring a token onto the board.</div>
+        <div class="score-strip"><div><small>MOVES</small><b id="movesCount">0</b></div><div><small>CAPTURES</small><b id="capturesCount">0</b></div><div><small>FINISHED</small><b id="finishedCount">0/16</b></div></div>
+        <button class="secondary-button" id="restartButton">↻ Restart game</button>
+      </aside>
+    </section>
+    <footer><span>© 2026 LUDO WINNER</span><span>MADE FOR GOOD TIMES <b>♥</b></span><span>CLASSIC EDITION 1.3</span></footer>
+  </main>
+
+  <dialog id="rulesDialog" class="modal">
+    <div class="modal-head"><div><p class="eyebrow">QUICK GUIDE</p><h2>How to play</h2></div><button class="icon-button" id="closeRules" aria-label="Close">×</button></div>
+    <ul class="rules-list"><li><b>Roll a 6</b><span>Bring one token out of your yard. Roll a 6 for another turn.</span></li><li><b>Choose a token</b><span>After rolling, tap one of your highlighted tokens to move it.</span></li><li><b>Capture opponents</b><span>Land on an opponent to send their token back to its yard. Safe squares protect tokens.</span></li><li><b>Reach home</b><span>Move all four tokens into the home lane. You need an exact roll to finish.</span></li></ul>
+    <button class="primary-button full-button" id="gotItButton">Got it</button>
+  </dialog>
+  <dialog id="winnerDialog" class="modal winner-modal"><div class="trophy">🏆</div><p class="eyebrow">GAME COMPLETE</p><h2 id="winnerTitle">Red wins!</h2><p id="winnerDescription">All four tokens made it home.</p><button class="primary-button full-button" id="playAgainButton">Play again</button></dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
