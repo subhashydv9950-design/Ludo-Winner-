@@ -1,0 +1,1 @@
+(()=>{"use strict";const $=id=>document.getElementById(id);try{if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});}catch(e){}})();
