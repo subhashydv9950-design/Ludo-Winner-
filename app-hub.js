@@ -1,0 +1,1 @@
+(()=>{const links=document.querySelectorAll('a[href^="pages.html"]');links.forEach(a=>a.addEventListener('click',()=>{try{sessionStorage.setItem('lw_last_page',a.href)}catch(e){}}));})();
