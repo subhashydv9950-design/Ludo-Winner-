@@ -14,7 +14,7 @@
 .token{box-shadow:0 3px 7px #0006,inset 0 2px 1px #ffffff66,inset 0 -4px 0 #0002;animation:token-pop .18s ease-out}
 @keyframes token-pop{from{transform:scale(.65)}to{transform:scale(1)}}
 .token.selectable{filter:brightness(1.12);box-shadow:0 0 0 4px #ffffff77,0 0 18px #fff9,0 4px 8px #0005}
-.home-center{overflow:hidden;clip-path:none;border-radius:3px;background:#fff;display:grid;place-items:center}
+.home-center{position:relative;overflow:hidden;clip-path:none;border-radius:3px;background:#fff;display:grid;place-items:center}
 .home-label{position:absolute;z-index:3;font:900 clamp(6px,.7vw,10px) Outfit;color:#fff;text-shadow:0 1px 3px #0008;pointer-events:none}
 .home-finish{position:absolute;width:50%;height:50%;opacity:.92}
 .home-finish.red{left:0;top:0;background:linear-gradient(135deg,#ff8791,#d92e48)}
@@ -27,3 +27,8 @@
 @keyframes dice-wiggle{0%,100%{transform:rotate(0)}25%{transform:rotate(-12deg) scale(1.05)}75%{transform:rotate(12deg) scale(1.05)}}
 .install-button[hidden]{display:none}
 @media(max-width:650px){.home-label{font-size:6px}.home-finish .token{width:40%;height:40%;left:30%;top:30%}}
+
+.home-finish .token:nth-of-type(1){left:8%;top:8%}
+.home-finish .token:nth-of-type(2){left:54%;top:8%}
+.home-finish .token:nth-of-type(3){left:8%;top:54%}
+.home-finish .token:nth-of-type(4){left:54%;top:54%}
