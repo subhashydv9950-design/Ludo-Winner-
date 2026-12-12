@@ -1,21 +1,25 @@
 # Ludo Winner
 
-A responsive browser-based Ludo game built with vanilla HTML, CSS and JavaScript.
+A mobile-first, installable Ludo game for web and Android devices.
 
 ## Play
-Open the GitHub Pages site: https://subhashydv9950-design.github.io/Ludo-Winner-/
+https://subhashydv9950-design.github.io/Ludo-Winner-/
 
-## Current build
-- 2–4 local players (pass-and-play)
-- Optional computer opponent
-- Dice rolls, token entry, movement and exact-finish rules
-- Captures and safe squares
-- Six-roll bonus, three-sixes turn rule and win detection
-- Responsive layout for phones and desktops
-- Sound toggle and quick rules dialog
+## Current features
+- 2, 3 or 4 local players on one device (pass-and-play)
+- Optional computer opponents
+- Dice rolling, token entry and step-by-step token movement
+- Captures, safe squares, exact finish and win detection
+- Six bonus turns and three consecutive sixes rule
+- Responsive board with polished, dimensional styling
+- Sound effects, quick rules and installable offline PWA shell
+- Service-worker caching for repeat/offline visits
+
+## Android
+The web app can be installed from Chrome using **Install app** or **Add to Home screen**. A Capacitor configuration and GitHub Actions workflow are included to build a debug Android APK.
 
 ## Run locally
-Open `index.html` in a modern browser. No build step or package installation is required.
+Open `index.html` in a modern browser. For PWA/service-worker testing, serve the folder over localhost or HTTPS.
 
-## Notes
-Online rooms, accounts, cloud save and network multiplayer need a backend/authentication service and are not part of this static-hosted first version.
+## Multiplayer scope
+This build is local pass-and-play on the same device, plus computer opponents. It does not claim internet matchmaking or remote rooms.
