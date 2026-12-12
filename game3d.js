@@ -62,7 +62,7 @@ if(canvas){
  let game=null,lastDice=null,rollStart=0,rollFrom=new THREE.Euler(),rollTo=new THREE.Euler(),rollActive=false;
  const raycaster=new THREE.Raycaster(),pointer=new THREE.Vector2();
  function sync(){game=window.LudoGame?.getState?.();if(!game)return;for(const pl of game.players)for(let i=0;i<4;i++){const mesh=tokenMeshes.find(x=>x.userData.color===pl.color&&x.userData.index===i);if(!mesh)continue;const p=posFor(pl.color,pl.tokens[i],i);mesh.position.lerp(p,.38);const legal=pl===game.players[game.current]&&game.legal.includes(i);mesh.scale.setScalar(legal?1.14:1);mesh.traverse(o=>{if(o.isMesh){if(!o.material.emissive)o.material.emissive=new THREE.Color(0x000000);o.material.emissive.setHex(legal?0x244c26:0x000000);o.material.emissiveIntensity=legal?.32:0;}});}
-  if(game.dice!==null&&game.dice!==lastDice){lastDice=game.dice;diceMaterials[2].map=pipTexture(game.dice);diceMaterials[2].needsUpdate=true;rollStart=performance.now();rollFrom.copy(die.rotation);rollTo.set(Math.PI*4,Math.PI*4,Math.PI*4);rollActive=true;}
+  if(game.dice!==null&&game.dice!==lastDice){lastDice=game.dice;diceMaterials[2].map?.dispose();diceMaterials[2].map=pipTexture(game.dice);diceMaterials[2].needsUpdate=true;rollStart=performance.now();rollFrom.copy(die.rotation);rollTo.set(Math.PI*4,Math.PI*4,Math.PI*4);rollActive=true;}
   if(game.dice===null)lastDice=null;
  }
  function resize(){const w=canvas.clientWidth||500,h=canvas.clientHeight||500;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();}
