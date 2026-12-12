@@ -15,6 +15,8 @@ if(canvas){
  renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.18;
  const scene=new THREE.Scene();scene.background=new THREE.Color(0x182236);scene.fog=new THREE.Fog(0x182236,25,48);
  const camera=new THREE.PerspectiveCamera(34,1,.1,100);camera.position.set(11,17,19);camera.lookAt(0,0,0);
+ let azimuth=Math.atan2(camera.position.x,camera.position.z),polar=Math.acos(camera.position.y/camera.position.length()),distance=camera.position.length();
+ const placeCamera=()=>{camera.position.set(distance*Math.sin(polar)*Math.sin(azimuth),distance*Math.cos(polar),distance*Math.sin(polar)*Math.cos(azimuth));camera.lookAt(0,0,0);};
  const hemi=new THREE.HemisphereLight(0xdce9ff,0x4a382c,2.0);scene.add(hemi);
  const key=new THREE.DirectionalLight(0xfff0d8,3.3);key.position.set(-7,15,8);key.castShadow=true;key.shadow.mapSize.set(2048,2048);key.shadow.camera.left=-13;key.shadow.camera.right=13;key.shadow.camera.top=13;key.shadow.camera.bottom=-13;scene.add(key);
  const fill=new THREE.PointLight(0x6e8fff,30,35);fill.position.set(8,7,-7);scene.add(fill);
@@ -49,7 +51,16 @@ if(canvas){
  function sync(){game=window.LudoGame?.getState?.();if(!game)return;let n=0;for(const pl of game.players)for(let i=0;i<4;i++){const mesh=tokenMeshes.find(x=>x.userData.color===pl.color&&x.userData.index===i);if(!mesh)continue;const p=posFor(pl.color,pl.tokens[i],i);mesh.position.lerp(p,.42);mesh.userData.legal=pl===game.players[game.current]&&game.legal.includes(i);mesh.scale.setScalar(mesh.userData.legal?1.13:1);mesh.traverse(o=>{if(o.isMesh){o.material.emissive=new THREE.Color(mesh.userData.legal?0x394a9c:0x000000);o.material.emissiveIntensity=mesh.userData.legal ? .32 : 0;}});n++;} }
  function resize(){const w=canvas.clientWidth||500,h=canvas.clientHeight||500;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();}
  const observer=new ResizeObserver(resize);observer.observe(canvas);resize();
- canvas.addEventListener("pointerup",e=>{if(!game||!window.LudoGame)return;const rect=canvas.getBoundingClientRect();pointer.x=((e.clientX-rect.left)/rect.width)*2-1;pointer.y=-((e.clientY-rect.top)/rect.height)*2+1;raycaster.setFromCamera(pointer,camera);const hits=raycaster.intersectObjects(tokenRoot.children,true);for(const hit of hits){let obj=hit.object;while(obj.parent&&obj.parent!==tokenRoot)obj=obj.parent;if(obj.parent===tokenRoot&&obj.userData.legal){window.LudoGame.moveToken(obj.userData.index);return;}}});
+ let drag=null,moved=false;
+ canvas.addEventListener("pointerdown",e=>{drag={x:e.clientX,y:e.clientY,azimuth};moved=false;canvas.setPointerCapture?.(e.pointerId);});
+ canvas.addEventListener("pointermove",e=>{if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(Math.abs(dx)+Math.abs(dy)>5)moved=true;if(moved){azimuth=drag.azimuth-dx*.008;polar=Math.max(.42,Math.min(1.22,polar+dy*.006));placeCamera();canvas.classList.add("dragging");}});
+ canvas.addEventListener("pointerup",e=>{if(!drag)return;const wasMoved=moved;drag=null;canvas.classList.remove("dragging");if(wasMoved||!game||!window.LudoGame)return;const rect=canvas.getBoundingClientRect();pointer.x=((e.clientX-rect.left)/rect.width)*2-1;pointer.y=-((e.clientY-rect.top)/rect.height)*2+1;raycaster.setFromCamera(pointer,camera);const hits=raycaster.intersectObjects(tokenRoot.children,true);for(const hit of hits){let obj=hit.object;while(obj.parent&&obj.parent!==tokenRoot)obj=obj.parent;if(obj.parent===tokenRoot&&obj.userData.legal){window.LudoGame.moveToken(obj.userData.index);return;}}});
+ canvas.addEventListener("pointercancel",()=>{drag=null;canvas.classList.remove("dragging");});
+ canvas.addEventListener("wheel",e=>{e.preventDefault();const d=Math.max(19,Math.min(31,camera.position.length()+e.deltaY*.018));camera.position.setLength(d);camera.lookAt(0,0,0);},{passive:false});
+ document.querySelector("#cameraRotate")?.addEventListener("click",()=>{azimuth+=Math.PI/2;placeCamera();});
+ document.querySelector("#cameraReset")?.addEventListener("click",()=>{azimuth=Math.PI/4;polar=.78;distance=25;placeCamera();});
+ const qualityButton=document.querySelector("#qualityToggle");let ultra=true;
+ qualityButton?.addEventListener("click",()=>{ultra=!ultra;renderer.setPixelRatio(Math.min(devicePixelRatio||1,ultra?2:1.25));renderer.shadowMap.enabled=ultra;qualityButton.textContent=ultra?"✦ Ultra":"◌ Balanced";qualityButton.setAttribute("aria-pressed",String(ultra));});
  window.addEventListener("ludo:render",sync);
  function animate(){requestAnimationFrame(animate);sync();renderer.render(scene,camera);}animate();
 }
