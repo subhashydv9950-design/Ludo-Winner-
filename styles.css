@@ -32,3 +32,11 @@
 .home-finish .token:nth-of-type(2){left:54%;top:8%}
 .home-finish .token:nth-of-type(3){left:8%;top:54%}
 .home-finish .token:nth-of-type(4){left:54%;top:54%}
+
+
+/* Player profile and match stats */
+.name-input{width:100%;border:1px solid #354057;border-radius:9px;background:#121827;color:#e8edf8;padding:10px;font:600 11px "DM Sans";outline:none}
+.name-input:focus{border-color:#8999f8;box-shadow:0 0 0 3px #8999f822}
+.profile-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;padding:11px 0 3px;border-top:1px solid var(--line);margin-top:5px}
+.profile-stats span{text-align:center}.profile-stats b{display:block;font:700 17px Outfit;color:#f4f6fb}.profile-stats small{display:block;color:#8792a8;font-size:7px;letter-spacing:.8px;margin-top:2px}
+@media(max-width:650px){.profile-stats{grid-column:1/-1}}
