@@ -213,3 +213,67 @@ footer{color:#b6c8b8}
 .board-controls button[aria-pressed="true"]{background:#9b742f;border-color:#f1cf80}
 #ludo3d{cursor:grab}.board-frame-3d #board{position:absolute!important;width:1px!important;height:1px!important;opacity:0!important;pointer-events:none!important;left:-10000px!important;top:auto!important}
 @media(max-width:560px){.board-controls button{padding:8px 10px;font-size:8px}}
+
+
+/* ROYAL CLASSIC 3D GAME — first playable visual pass */
+.board-frame-3d{
+  padding:clamp(8px,1.2vw,16px);
+  border:3px solid #e5c477;
+  border-radius:17px;
+  background:linear-gradient(145deg,#f8e7bd 0%,#b9843d 48%,#6f4925 100%);
+  box-shadow:0 7px 0 #67431f,0 22px 48px #031c13a8,inset 0 2px 4px #fff8d8;
+}
+#ludo3d{
+  display:block;
+  width:100%;
+  aspect-ratio:1;
+  border-radius:5px;
+  background:#174d37;
+  cursor:grab;
+  touch-action:none;
+}
+#ludo3d.dragging{cursor:grabbing}
+.graphics-tag{
+  top:15px;right:15px;
+  border:1px solid #f5d99599;
+  background:#174b35e8;
+  color:#fff2cc;
+  font-size:8px;
+  letter-spacing:1.1px;
+}
+.board-controls button{
+  border:1px solid #e7c77f;
+  background:linear-gradient(145deg,#fff4d8,#d9b875);
+  color:#31513b;
+  box-shadow:0 3px 8px #071e1733;
+}
+.board-controls button:hover{background:#fff5dd;border-color:#fff0be}
+.board-controls button[aria-pressed="true"]{background:linear-gradient(145deg,#1e744d,#105437);color:#fff4d6;border-color:#e8c77a}
+.action-panel .dice-button{border:2px solid #d8bd80;background:linear-gradient(145deg,#fffef8,#e9dcc0);color:#244b37}
+.action-panel .dice-button b{color:#244b37}
+.action-panel .dice-button small{color:#78836e}
+.action-panel .dice{border:1px solid #d9c59d;box-shadow:0 5px 12px #6c4d2533}
+.player-panel .player-row.active{background:#e2efdf;border-color:#2b8054}
+@media(max-width:900px){
+  .game-layout{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+  .board-column{grid-column:1/-1;grid-row:1}
+  .player-panel{grid-column:1;grid-row:2}
+  .action-panel{grid-column:2;grid-row:2}
+  .board-frame-3d{max-width:min(100%,720px);margin:0 auto}
+}
+@media(max-width:560px){
+  .app-shell{padding:10px 9px 14px}
+  .game-layout{grid-template-columns:1fr;gap:10px}
+  .board-column{grid-column:1;grid-row:1}
+  .player-panel{grid-column:1;grid-row:2}
+  .action-panel{grid-column:1;grid-row:3}
+  .board-frame-3d{padding:6px;border-width:2px;border-radius:12px}
+  .graphics-tag{top:10px;right:10px;padding:5px 7px;font-size:7px}
+  .board-controls{gap:6px;padding-top:8px}
+  .board-controls button{padding:8px 11px;font-size:8px}
+  .player-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .action-panel{display:grid;grid-template-columns:1fr 1fr}
+  .action-panel .panel-heading,.action-panel .move-hint,.action-panel .score-strip,.action-panel .secondary-button{grid-column:1/-1}
+  .action-panel .turn-card{margin:0}
+  .action-panel .dice-button{min-height:112px}
+}
