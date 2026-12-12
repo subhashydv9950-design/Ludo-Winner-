@@ -206,3 +206,10 @@ footer{color:#b6c8b8}
 .dice-button:disabled{opacity:.55;cursor:not-allowed}
 @media(max-width:900px){.game-layout{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.board-column{grid-column:1/-1;grid-row:1}.player-panel{grid-column:1}.action-panel{grid-column:2}.board-frame-3d{max-width:min(100%,650px);margin:auto}}
 @media(max-width:560px){.app-shell{padding:14px 12px}.topbar{height:auto;gap:8px;flex-wrap:wrap}.page-nav{order:3;width:100%;justify-content:space-between}.welcome-row{padding:26px 0 18px}.game-layout{gap:10px}.side-panel{padding:12px;border-radius:14px}.panel-heading{font-size:8px}.player-row{padding:7px;gap:7px}.player-info b{font-size:10px}.board-frame{padding:7px}.board-caption{font-size:7px;letter-spacing:.5px}.turn-card{padding:9px}.dice-button{min-height:110px}.graphics-tag{top:12px;right:12px}}
+
+.board-controls{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;padding:10px 4px 2px}
+.board-controls button{border:1px solid #d8bd8055;border-radius:20px;padding:8px 13px;background:#173d30;color:#f8e9c5;font:800 9px "DM Sans";letter-spacing:.5px;cursor:pointer}
+.board-controls button:active{transform:translateY(1px);background:#246348}
+.board-controls button[aria-pressed="true"]{background:#9b742f;border-color:#f1cf80}
+#ludo3d{cursor:grab}.board-frame-3d #board{position:absolute!important;width:1px!important;height:1px!important;opacity:0!important;pointer-events:none!important;left:-10000px!important;top:auto!important}
+@media(max-width:560px){.board-controls button{padding:8px 10px;font-size:8px}}
