@@ -58,11 +58,11 @@ if(canvas){
  const diceMaterials=[1,2,3,4,5,6].map(v=>new THREE.MeshStandardMaterial({map:pipTexture(v),roughness:.28}));
  const die=new THREE.Mesh(new THREE.BoxGeometry(1.12,1.12,1.12),diceMaterials);die.position.set(0,1.18,0);die.castShadow=true;die.receiveShadow=true;scene.add(die);
  const diceShadow=new THREE.Mesh(new THREE.CircleGeometry(.72,40),new THREE.MeshBasicMaterial({color:0x173a2b,transparent:true,opacity:.22}));diceShadow.rotation.x=-Math.PI/2;diceShadow.position.set(0,.17,0);scene.add(diceShadow);
- const diceRot={1:[0,0,0],2:[0,Math.PI/2,0],3:[-Math.PI/2,0,0],4:[Math.PI/2,0,0],5:[0,-Math.PI/2,0],6:[Math.PI,0,0]};
+ const diceRot={1:[0,0,0],2:[0,0,0],3:[0,0,0],4:[0,0,0],5:[0,0,0],6:[0,0,0]};
  let game=null,lastDice=null,rollStart=0,rollFrom=new THREE.Euler(),rollTo=new THREE.Euler(),rollActive=false;
  const raycaster=new THREE.Raycaster(),pointer=new THREE.Vector2();
  function sync(){game=window.LudoGame?.getState?.();if(!game)return;for(const pl of game.players)for(let i=0;i<4;i++){const mesh=tokenMeshes.find(x=>x.userData.color===pl.color&&x.userData.index===i);if(!mesh)continue;const p=posFor(pl.color,pl.tokens[i],i);mesh.position.lerp(p,.38);const legal=pl===game.players[game.current]&&game.legal.includes(i);mesh.scale.setScalar(legal?1.14:1);mesh.traverse(o=>{if(o.isMesh){if(!o.material.emissive)o.material.emissive=new THREE.Color(0x000000);o.material.emissive.setHex(legal?0x244c26:0x000000);o.material.emissiveIntensity=legal?.32:0;}});}
-  if(game.dice!==null&&game.dice!==lastDice){lastDice=game.dice;rollStart=performance.now();rollFrom.copy(die.rotation);rollTo.set(diceRot[game.dice][0]+Math.PI*4,diceRot[game.dice][1]+Math.PI*4,diceRot[game.dice][2]+Math.PI*4);rollActive=true;}
+  if(game.dice!==null&&game.dice!==lastDice){lastDice=game.dice;diceMaterials[2].map=pipTexture(game.dice);diceMaterials[2].needsUpdate=true;rollStart=performance.now();rollFrom.copy(die.rotation);rollTo.set(Math.PI*4,Math.PI*4,Math.PI*4);rollActive=true;}
   if(game.dice===null)lastDice=null;
  }
  function resize(){const w=canvas.clientWidth||500,h=canvas.clientHeight||500;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();}
