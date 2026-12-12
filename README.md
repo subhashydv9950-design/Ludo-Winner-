@@ -1,25 +1,26 @@
 # Ludo Winner
 
-A mobile-first, installable Ludo game for web and Android devices.
+A mobile-first Ludo game for web and Android, with a Three.js WebGL-rendered board.
 
 ## Play
 https://subhashydv9950-design.github.io/Ludo-Winner-/
 
-## Current features
+## Implemented
+- Three.js 3D board, raised coloured bases, lighting and shadows
+- 3D tokens with selectable legal moves
+- Drag-to-rotate camera, rotate/reset controls and zoom
+- Ultra and Balanced graphics presets
 - 2, 3 or 4 local players on one device (pass-and-play)
-- Optional computer opponents
-- Dice rolling, token entry and step-by-step token movement
-- Captures, safe squares, exact finish and win detection
-- Six bonus turns and three consecutive sixes rule
-- Separate Home, Classic Game, Rules and Player Profile pages\n- Large classic 4-colour board with traditional home bases and clear tracks\n- Responsive board with polished, dimensional styling
-- Sound effects, quick rules and installable offline PWA shell
-- Service-worker caching for repeat/offline visits
+- Computer opponents, dice, token entry and movement
+- Captures, safe squares, exact finish, win detection and six rules
+- Home, Classic Game, Rules and Player Profile pages
+- Responsive web layout, PWA shell and Capacitor Android configuration
+
+## Not yet implemented
+Internet multiplayer, matchmaking, private online rooms, account login, cloud save, friends, chat/voice, tournaments, spectator mode, global leaderboards and server-side anti-cheat. These need a real backend and configuration; the current build does not claim remote multiplayer.
 
 ## Android
-The web app can be installed from Chrome using **Install app** or **Add to Home screen**. A Capacitor configuration and GitHub Actions workflow are included to build a debug Android APK.
+Install from Chrome or use the included Capacitor configuration and GitHub Actions APK workflow.
 
-## Run locally
-Open `index.html` in a modern browser. For PWA/service-worker testing, serve the folder over localhost or HTTPS.
-
-## Multiplayer scope
-This build is local pass-and-play on the same device, plus computer opponents. It does not claim internet matchmaking or remote rooms.
+## Local development
+Serve this folder over localhost or HTTPS in a modern browser. Three.js loads from jsDelivr, so the first 3D load requires internet.
